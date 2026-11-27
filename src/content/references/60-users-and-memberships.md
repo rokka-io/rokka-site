@@ -561,6 +561,19 @@ curl -X GET "https://api.rokka.io/user/apikeys" -H "Content-Type: application/js
 ```
  [Try it out.](https://api.rokka.io/doc/#/admin/listUserApiKeys)
 
+#### Changing the comment of an Api Key
+
+Change the comment of an existing Api Key with a PATCH request on `/user/apikeys/$ApiKeyId`. It takes the same
+string of at most 1000 characters as on [adding a key](#adding-an-api-key-to-a-user), `null` removes it. You can
+change it together with the other properties of the key, e.g. its [restrictions](#restricting-an-api-key-ip-whitelist-expiry).
+[Try it out.](https://api.rokka.io/doc/#/admin/patchUserApiKey)
+
+```bash
+curl -X PATCH "https://api.rokka.io/user/apikeys/$ApiKeyId" -H "Content-Type: application/json" -d '{
+    "comment": "used in Production"
+    }'
+```
+
 #### Deleting an Api Key of a user
 
 You can delete an existing Api Key with a delete request on `/user/apikeys/$ApiKeyId`. You can't delete the
