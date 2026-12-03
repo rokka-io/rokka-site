@@ -451,6 +451,9 @@ curl -X GET 'https://api.rokka.io/sourceimages/mycompany/c412d8d6e4b9b7b058320b0
 
 It will return the binary data as the response and contain the name of the file in the header of the response.
 
+To download all images of an organization, for a backup or a migration, see
+[Download all images of an organization](../guides/download-all-images.html).
+
 ## Change the name of a source image
 
 If you want to update the name of a source image, you can  do this by making a PUT request to
