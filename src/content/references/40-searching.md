@@ -99,6 +99,14 @@ A link to the next page is provided in every response.
 If you don't submit an _offset_ number and your result has more than 10'000 hits, it will automatically
 return a link for the next page with the cursor value in it.
 
+The `next` link only contains `limit` and `offset`. If you [sort](#different-sorting) or [filter](#filtering-for-particular-images),
+add your `sort` and search parameters to it again, otherwise the next page comes with the default sorting and
+without your filters. When paging with a cursor, the `next` link is also there on the last page, the request after
+it returns an empty `items` list.
+
+To go through all images of an organization, for example to download them, see
+[Download all images of an organization](../guides/download-all-images.html).
+
 A typical response for an organization with more than 10'000 hits looks like the following:
 
 Example JSON response:
