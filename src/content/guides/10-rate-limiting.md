@@ -21,8 +21,9 @@ Our client libraries do support retrying when the API sends a 429. They do that 
 
 The cache-invalidation endpoints (stack, source image and alias cache deletion) return rate-limit information in the response headers, so you can do informed backoff instead of blindly retrying:
 
-- `X-RateLimit-Limit`: the maximum number of calls allowed in the current window.
-- `X-RateLimit-Remaining`: how many calls you have left.
+- `X-RateLimit-Limit`: the maximum allowed in the current window. For the stack and alias cache deletion that's calls, for the source image cache deletion CDN paths (see [Render caches and invalidation](./render-caches-and-invalidation.html#deleting-images-and-stacks)).
+- `X-RateLimit-Remaining`: how many of them you have left.
+- `Retry-After` (on a `429`, and on source image cache deletions that left images for a later call): the number of seconds to wait.
 - `X-RateLimit-Retry-After` (only on a `429`): a unix timestamp after which you can retry.
 
 On a `429`, the body also contains a human-readable `X-RateLimit-Retry-After-readable` field and `"status": "too many requests"`.

@@ -319,7 +319,7 @@ $isDeleted = $client->deleteSourceImage('c412d8d6e4b9b7b058320b06972ac0ec72cfe6e
 var_dump($isDeleted);
 ```
 
-Deleting a source image immediately removes its already rendered images from rokka's own caches, but not from the CDN edge caches. Access to it will therefore fade out as the CDN cache becomes stale, and any new access to a render of a deleted source image will result in a 404 error. If you need the renders gone from the CDN right away (for copyright or privacy reasons for example), see the [render caches and invalidation guide](../guides/render-caches-and-invalidation.html#deleting-images-and-stacks).
+Deleting a source image immediately removes its already rendered images from rokka's own caches, but not from the CDN edge caches. Access to it will therefore fade out as the CDN cache becomes stale, and any new access to a render of a deleted source image will result in a 404 error. If you need the renders gone from the CDN right away (for copyright or privacy reasons for example), see the [render caches and invalidation guide](../guides/render-caches-and-invalidation.html#deleting-images-and-stacks). It also deletes the caches of up to 100 images in one call.
 
 Note: If the image you try to delete does not exist, the API responds with a 404 status code. This 404 can be ignored, though it might indicate a logic error in the client application.
 

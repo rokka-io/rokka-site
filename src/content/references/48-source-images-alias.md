@@ -17,7 +17,7 @@ render URLs.
 Be aware that since rokka sends long cache time headers, it may not update on the client side for a long time.
 
 We also encourage you not to use this feature for all of your images, but only for those where you really need it.
-While you can change the source image behind an alias, you only can delete the CDN hash of an alias 10 times per hour. 
+While you can change the source image behind an alias, you only can delete the CDN hash of an alias 20 times per hour. 
 So if you have a lot of aliases and need to change them, you may run into problems with that limit.
 
 ## Creating an alias
@@ -76,7 +76,9 @@ If you want to invalidate an alias at the CDN level, you need to call the [delet
 curl -X DELETE 'https://api.rokka.io/sourceimages/myorganization/alias/${aliasname}/cache'
 ```
 
-This endpoint requires a paid/billable account — on a free account it returns a `403`. Additionally, you can only call this endpoint 10 times per hour. If you need more, please contact us.
+This endpoint requires a paid/billable account — on a free account it returns a `403`. Additionally, you can only call this endpoint 20 times per hour. If you need more, please contact us. While the CDN is still working on other invalidations of your organization, it answers `429` with a `Retry-After` header, the number of seconds to wait (see [Render caches and invalidation](../guides/render-caches-and-invalidation.html)).
+
+The CDN invalidates one path per stack and options the alias was rendered with, at most 15 at a time. An alias with more paths answers `"truncated": true` and a `Retry-After` header: call the endpoint again after that many seconds for the rest, until you don't get `truncated` anymore.
 
 
 ## Deleting an alias
