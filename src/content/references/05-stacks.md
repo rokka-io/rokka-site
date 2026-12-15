@@ -166,7 +166,7 @@ To invalidate the CDN cache for a stack, call the [https://api.rokka.io/stacks/$
 curl -H 'Content-Type: application/json' -X DELETE 'https://api.rokka.io/stacks/mycompany/teststack/cache' 
 ```
 
-This endpoint is rate limited, you can do max 5 calls to this per hour. If you need more or need to clear the whole cache, please get in contact with us. While the CDN is still working on other invalidations of your organization, it answers `429` with a `Retry-After` header, the number of seconds to wait (see [Render caches and invalidation](../guides/render-caches-and-invalidation.html)).
+This endpoint is rate limited, you can do max 10 calls to this per hour. If you need more or need to clear the whole cache, please get in contact with us. While the CDN is still working on other invalidations of your organization, it answers `429` with a `Retry-After` header, the number of seconds to wait (see [Render caches and invalidation](../guides/render-caches-and-invalidation.html)).
 
 The invalidation is processed **asynchronously**: a `200` response (with `"status": "ok"` in the body) means the paths were accepted for invalidation, not that the CDN cache is already cleared. It usually completes within a few seconds.
 
