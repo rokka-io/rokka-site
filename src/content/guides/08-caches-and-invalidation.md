@@ -37,6 +37,8 @@ For paying customers there are two API endpoints to delete the renders of such i
 
 They invalidate one CDN path per stack and options the image was rendered with (`/mystack/resize-width-200/c412d8…*`), usually 1 to 6 per image. The limit counts these paths: an organization can invalidate 75 of them per hour, at most 15 at a time (see above). `X-RateLimit-Limit` and `X-RateLimit-Remaining` count paths too. If you need more, talk to us.
 
+We're moving organizations to CDN cache tags, one by one. After the switch, an image is invalidated with one cache tag per hash it was rendered with, `#h:` and the full or the short hash, usually 1 or 2 per image, instead of one path per stack and options. A cache tag reaches every render of the image, including the ones through an [alias](../references/source-images-aliases.html). It counts as one path for the hourly limit, but not toward the 15 at a time. `items` and `attempted_paths` list cache tags like paths. Images uploaded before the switch get their paths as well for a year, since the CDN may still hold renders of them from before.
+
 ### Several images
 
 Send the hashes as a JSON array:
