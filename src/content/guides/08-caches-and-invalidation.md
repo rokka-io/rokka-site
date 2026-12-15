@@ -26,31 +26,58 @@ For paying customers there's a rate limited [API endpoint](https://api.rokka.io/
 
 The CDN invalidation happens **asynchronously**. A `200` response (with `"status": "ok"` in the body) means the paths were accepted for invalidation, not that the CDN cache is already cleared. It usually completes within a few seconds.
 
-The CDN itself only accepts a limited number of invalidations at the same time. If it rejects ours because too many are already running, rokka waits a moment and retries, up to 3 attempts in total. You usually won't notice this, apart from the request taking a bit longer.
+The CDN only works on 15 wildcard paths of an organization at a time, and needs about half a minute for them. Stacks, aliases and source images share that. While it's busy with 15 paths of your organization, the cache endpoints answer `429` with a `Retry-After` header, the number of seconds to wait. Should the CDN refuse anyway, they answer `503`, also with `Retry-After`.
 
 
 ## Deleting images and stacks
 
 If you delete a source image (or a stack) on the backend via the API, images already rendered with it will still remain in the CDN caches, until they expire. So people still can access the rendered output of it. This usually is not a problem, but may be if you for example have to delete an image for copyright or privacy reasons.  
 
-There's an API endpoint for paying customers to delete such images, see [the API docs](https://api.rokka.io/doc/#/sourceimages/deleteSourceImageCache) for the details. It's limited to 5 calls per hour, if you need more, talk to us.
+For paying customers there are two API endpoints to delete the renders of such images from all caches, see the API docs of [deleteSourceImageCache](https://api.rokka.io/doc/#/sourceimages/deleteSourceImageCache) for one image and [deleteMultipleSourceImageCaches](https://api.rokka.io/doc/#/sourceimages/deleteMultipleSourceImageCaches) for up to 100.
 
-This endpoint clears the render caches for all stacks the image was rendered with. If there are a lot of them, it may not be able to do all of it in one go, since the CDN only accepts a limited number of wildcard invalidations at a time. If that happens, the response contains a `"truncated": true` flag and a `message` saying so. Just call the endpoint again to process the rest, and repeat until you don't get `truncated` anymore.
+They invalidate one CDN path per stack and options the image was rendered with (`/mystack/resize-width-200/c412d8…*`), usually 1 to 6 per image. The limit counts these paths: an organization can invalidate 75 of them per hour, at most 15 at a time (see above). `X-RateLimit-Limit` and `X-RateLimit-Remaining` count paths too. If you need more, talk to us.
+
+### Several images
+
+Send the hashes as a JSON array:
+
+```bash
+curl -X POST -H 'Content-Type: application/json' -H 'Api-Key: …' \
+  https://api.rokka.io/sourceimages/myorg/cache/delete \
+  -d '["c412d8…", "9f13a2…", "0b7e55…"]'
+```
+
+rokka takes the images in order, as many as fit into one invalidation, and answers with what it did and what's left:
+
+```js
+{
+    "items": [ "/mystack/resize-width-200/c412d8…*", "/mystack/c412d8…*", "/other/9f13a2…*" ],
+    "done": [ "c412d8…", "9f13a2…" ],
+    "pending": [ "0b7e55…" ],
+    "invalid": []
+}
+```
+
+Wait the seconds in the `Retry-After` header and send `pending` again, until it's empty. `Retry-After` says when the next image fits, so expect several short rounds: 20 images take a few minutes. `invalid` lists entries that aren't a hash. If nothing could be done in a call, the answer is a `429`, again with `pending` and `Retry-After`. An image whose caches were deleted already, and that wasn't rendered since, has nothing left to invalidate and doesn't count against the limit.
+
+### One image
+
+An image rendered with more than 15 stacks and options doesn't fit into one invalidation. The response then has `"truncated": true`: call the endpoint again after the `Retry-After` seconds for the rest, until you don't get `truncated` anymore.
 
 ```js
 {
     "items": [ ... ],
     "truncated": true,
-    "message": "Processed 22 of 40 stacks (stopped at CloudFront wildcard-invalidation limit). Call this endpoint again to process the remaining stacks."
+    "message": "This image has more CDN paths than fit into one invalidation. Call this endpoint again after the Retry-After seconds for the rest."
 }
 ```
 
-If the CDN is still saturated after our retries, the endpoint answers with a `503` and lists the paths it tried to invalidate in `attempted_paths`, so you know exactly what still needs to be done and can retry it yourself later.
+If the CDN refuses the invalidation, both endpoints answer with a `503` and `Retry-After`, and list the paths in `attempted_paths`. Calling again later with the same hashes sends them again.
 
 ```js
 {
     "status": "cloudfront invalidation failed",
-    "message": "CloudFront invalidation failed after 3 attempts: too many invalidations in progress.",
+    "message": "CloudFront invalidation failed: too many invalidations in progress.",
     "attempted_paths": [ "/mystack/c412d8*", "..." ]
 }
 ```

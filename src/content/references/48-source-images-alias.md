@@ -76,7 +76,7 @@ If you want to invalidate an alias at the CDN level, you need to call the [delet
 curl -X DELETE 'https://api.rokka.io/sourceimages/myorganization/alias/${aliasname}/cache'
 ```
 
-This endpoint requires a paid/billable account — on a free account it returns a `403`. Additionally, you can only call this endpoint 10 times per hour. If you need more, please contact us.
+This endpoint requires a paid/billable account — on a free account it returns a `403`. Additionally, you can only call this endpoint 10 times per hour. If you need more, please contact us. While the CDN is still working on other invalidations of your organization, it answers `429` with a `Retry-After` header, the number of seconds to wait (see [Render caches and invalidation](../guides/render-caches-and-invalidation.html)).
 
 
 ## Deleting an alias
