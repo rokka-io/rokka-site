@@ -72,7 +72,7 @@ An image rendered with more than 15 stacks and options doesn't fit into one inva
 }
 ```
 
-If the CDN refuses the invalidation, both endpoints answer with a `503` and `Retry-After`, and list the paths in `attempted_paths`. Calling again later with the same hashes sends them again.
+If the CDN refuses the invalidation, both endpoints answer with a `503` and `Retry-After`, and list the paths in `attempted_paths`. Calling again later with the same hashes sends them again. They also answer `503` with `Retry-After`, and the status `render cache deletion failed`, if rokka couldn't delete one of its own cached renders: then nothing was invalidated, since the CDN would only get that render again. Call again the same way.
 
 ```js
 {
