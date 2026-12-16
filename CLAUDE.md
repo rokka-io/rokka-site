@@ -55,7 +55,7 @@ This is the most important constraint in the repo. The URL shape is inherited fr
 | `/index.html` | English landing page |
 | `/en/…`, `/de/…` | `index`, `contact/`, `signup/`, `pagenotfound/`, `error/` |
 | `/documentation/index.html` | docs landing, **English only** |
-| `/documentation/{guides,references,demos}/<slug>.html` | 28 docs, **English only**, flat `.html` files |
+| `/documentation/{guides,references,demos}/<slug>.html` | 33 docs, **English only**, flat `.html` files |
 
 `/` and `/en/` are byte-identical copies of the landing page.
 
@@ -89,7 +89,7 @@ crawls the built HTML and writes a static index plus its UI bundle to
   `.rokka-doc-content` wrapper in `DocLayout` and `DemoLayout` only. Once *any*
   page carries that attribute Pagefind indexes *only* pages that have it — so
   the marketing pages, `/documentation/index.html` and the embedded dashboard
-  stay out with no allowlist to maintain. All 28 docs, nothing else.
+  stay out with no allowlist to maintain. All 33 docs, nothing else.
 - **The trigger is in the navbar in `Base.astro`, so it is on every page** —
   both languages, marketing pages included — while the index is English
   documentation only. That asymmetry is intentional (a header search that
@@ -168,9 +168,20 @@ Astro's `i18n` routing is deliberately **not** used — the `/` + `/en/` duplica
 Two things that bite:
 
 - **The numeric filename prefix (`00-`, `05-`, `10-`…) is the sidebar order.** Sort with `byFilename` from `src/content.config.ts`, which sorts on `filePath` — *not* `id`, because a front-matter `slug` overrides the glob loader's generated `id` and sorting on `id` silently gives you an alphabetical sidebar.
-- **`slug:` in front matter is the public URL** and is pinned for all 28 pages. Under Sculpin the URL was derived from the *title*, so renaming a heading used to move a published page (`03-upload-an-image.md` is still served as `upload-and-render-an-image.html`). Never change a slug.
+- **`slug:` in front matter is the public URL** and is pinned for every page. Under Sculpin the URL was derived from the *title*, so renaming a heading used to move a published page (`03-upload-an-image.md` is still served as `upload-and-render-an-image.html`). Never change a slug.
 
-Other front matter: `title`, `description`, `head` (selects a per-page `<head>` fragment), `body_attributes` (raw attributes spliced onto `<body>`, always an `onload=` for the demos).
+Other front matter: `title`, `description`, `head` (selects a per-page `<head>` fragment), `body_attributes` (raw attributes spliced onto `<body>`, always an `onload=` for the demos), `moved_to` (see below).
+
+### Moving a section to another page
+
+`old.html#section` deep links are public, and a fragment never reaches S3/CloudFront, so a moved section cannot be redirected server side. The mechanism, used for the 2026 split of stacks, users-and-memberships and source-images:
+
+1. Cut the section out and paste it into the new page **with its heading text unchanged** — the id comes from the text only, not the level, so promoting `###` to `##` is fine and keeps the id.
+2. Add the new page's slug to `moved_to: [...]` in the **old** page's front matter. `movedAnchors()` in `src/data/docs.ts` maps every heading id of the target pages that the old page no longer has to `new.html#id`; `DocLayout` ships that map as `<script type="application/json" id="moved-anchors">` plus a few lines of inline script that `location.replace()` on load and on `hashchange`.
+3. Run `npm run build && npm run verify` **before** `--update-anchors`: the anchor check must pass with `N via moved-anchor redirects`, and the link check lists every in-repo link that only works through the redirect, to be pointed at the new page.
+4. Leave a one-line prose pointer on the old page where the section was.
+
+Never remove a slug from `moved_to` once it has shipped — that is what keeps the old deep links alive.
 
 ### Heading IDs — do not touch without reading this
 
@@ -205,6 +216,8 @@ src/components/head/         # the five per-page <head> fragments
 
 `src/components/head/PageHead.astro` maps the front-matter `head:` key to a component — Sculpin used a dynamic `{{ include(page.header_include) }}`, which Astro cannot do.
 
+The documentation sidebar (`ArticleList.astro` inside `nav.rokka-doc-sidebar` in `DocLayout`) is sticky from the md breakpoint up and lists the current page's h2/h3 under its entry, with the section being read highlighted by a small inline script. The in-content ToC (`Toc.astro`) is hidden there by the `rokka-toc` class but stays in the DOM, so `h2:first-child` still finds it — `rokka.scss` gives the first *visible* h2 the zero top margin instead. Below md it is the other way round. Both build the tree with `tocTree()` from `src/data/toc.ts`.
+
 **Scripts in the demos and the pricing calculator must stay `is:inline`.** The markup calls `updateImage()`, `urlchange()`, `loaded()` and `calculatePrice()` from inline `onload=`/`onkeyup=`/`onchange=` attributes, which only reach globals. Note that `define:vars` wraps a script in an IIFE, so anything it declares needs an explicit `window.foo = foo` (see the calculator in `Landing.astro`).
 
 ### Styling
@@ -212,6 +225,7 @@ src/components/head/         # the five per-page <head> fragments
 - `src/styles/rokka.scss` is the single entry point, imported once from `Base.astro`.
 - `src/styles/vendor/liip-styleguide/` is a frozen 2018 snapshot with no upstream. It stays on legacy `@import` (it pulls a precompiled 406 KB `toolkit.css` in as if it were a partial and relies on global `@import` scope), so `astro.config.mjs` silences the Sass deprecations. Don't try to convert it to `@use`.
 - `toolkit.css` resolves its `@font-face` as `url("../fonts/Archivo-*.woff2")`, so `dist/assets/toolkit/styles/` and `.../fonts/` must stay siblings.
+- `body` has `overflow-x: clip`, after a `hidden` fallback. Don't set it back to plain `hidden`: that makes `<body>` a scroll container that never scrolls, and every `position: sticky` inside it (the docs sidebar) silently stops sticking.
 - SVGs in `src/assets/images/` are imported as Astro components (`<RokkaLogo class="…" />`) and inlined. This is **load-bearing, not an optimisation**: `rokka.scss` recolours their internals via `currentColor`/`stroke` descendant selectors, which only works on inline SVG.
 
 ### Verifying output
@@ -221,7 +235,7 @@ The pre-migration Sculpin build is the reference. To check a change hasn't shift
 ## Conventions
 
 - Documentation is English-only by design — don't add German translations under `src/content/`.
-- When editing documentation prose, prefer fixing it in place rather than restructuring — the numeric-prefix ordering and existing anchor IDs are referenced from elsewhere.
+- When editing documentation prose, prefer fixing it in place rather than restructuring — the numeric-prefix ordering and existing anchor IDs are referenced from elsewhere. When a page does need splitting (search and the LiipGPT chat land readers on a section, so focused pages beat one long page), move sections as described in "Moving a section to another page", and give new files a free prefix next to the topic they came from (`06-`–`08-` after `05-stacks`).
 
 ## CI
 
@@ -232,18 +246,25 @@ checks out with `fetch-depth: 0` because the sitemap reads each page's
 
 `scripts/verify-build.mjs` guards four things:
 
-1. **Documentation anchor ids**, against the committed snapshot of all 283 in
-   `scripts/anchor-ids.txt`. These are public URLs produced by a hand-written
-   port of Sculpin's algorithm, so a markdown edit or a dependency bump can
-   rewrite them without anyone noticing. If you change a heading on purpose,
-   re-record with `npm run verify -- --update-anchors` and commit the snapshot.
-2. **Internal links**, since `build.format: 'preserve'` makes it easy to link to
-   a directory index for a page that is really a flat `.html` file. The three
-   pre-existing 404s listed under "Known pre-existing quirks" are allowlisted in
-   the script — remove them from `KNOWN_BROKEN` if they ever get fixed.
-   It checks the page, **not the `#fragment`**. A heading with a colon or comma
+1. **Documentation anchors**, against the committed snapshot in
+   `scripts/anchor-ids.txt`: one `page#id` line per heading (333), because a
+   section moved to another page kills `old.html#id` even though the id still
+   exists somewhere. These are public URLs produced by a hand-written port of
+   Sculpin's algorithm, so a markdown edit or a dependency bump can rewrite them
+   without anyone noticing. An entry passes if its page still has the id or if
+   the page's `moved-anchors` map sends it to a page that does. If you change a
+   heading on purpose, re-record with `npm run verify -- --update-anchors` and
+   commit the snapshot; moved anchors stay in it, so they stay guarded.
+2. **Internal links, page and `#fragment`**, absolute and relative, since
+   `build.format: 'preserve'` makes it easy to link to a directory index for a
+   page that is really a flat `.html` file, and a heading with a colon or comma
    gets a percent-encoded id (`## Foo: bar` → `#foo%3A-bar`), so a hand-written
-   `#foo-bar` link is broken and still passes. Grep the built page for the `id=`.
+   `#foo-bar` link is easy to get wrong. Fragments are compared decoded. A link
+   that only resolves through a moved-anchor redirect fails — point it at the
+   new page. The contents of `<pre>`/`<code>`/`<script>` are skipped, as code
+   samples contain markup like `<img src="<?= … ?>">`. The three pre-existing
+   404s listed under "Known pre-existing quirks" are allowlisted in the script —
+   remove them from `KNOWN_BROKEN` if they ever get fixed.
 3. **Sitemap entries** all resolve to a built file.
 4. **The search index**: that it exists at all (catching a bare `astro build`,
    which skips the `postbuild` hook), that every URL in it resolves, that it
