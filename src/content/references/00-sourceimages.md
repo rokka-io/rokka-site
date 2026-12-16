@@ -281,7 +281,7 @@ The `exif` part:
 
 | Attribute | Read from | Search field |
 | -------------- | ------------- | ------------- |
-| taken | EXIF `DateTimeOriginal`, when the picture was taken | `static:date:exif:taken` |
+| taken | EXIF `DateTimeOriginal`, when the picture was taken, in the time zone of `OffsetTimeOriginal` | `static:date:exif:taken` |
 | make | EXIF `Make`, the camera manufacturer | `static:str:exif:make`, `static:str:exif:make_lower` |
 | model | EXIF `Model`, the camera model | `static:str:exif:model`, `static:str:exif:model_lower` |
 | artist | EXIF `Artist` | `static:str:exif:artist`, `static:str:exif:artist_lower` |
@@ -307,7 +307,7 @@ The `location` part:
 
 A `str` field only matches the exact value: `static:str:exif:make=Apple` finds the pictures taken with an iPhone, `static:str:exif:make=apple` finds nothing. The `_lower` fields hold the same value in lowercase, for searching regardless of case. They are only in the search index, not in the source image object.
 
-Many cameras store `taken` without a time zone, so it can be off by a few hours.
+When the camera stored no time zone (EXIF `OffsetTimeOriginal`), rokka reads `taken` as UTC, so it can be off by a few hours. Images uploaded before 2026-12-16 keep their old `taken`, which ignored the time zone the camera stored.
 
 ### Searching and sorting by EXIF data
 
