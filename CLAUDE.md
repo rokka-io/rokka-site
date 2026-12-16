@@ -240,7 +240,7 @@ The pre-migration Sculpin build is the reference. To check a change hasn't shift
 ## CI
 
 `.github/workflows/ci.yml` runs `npm ci`, `npm run build` and `npm run verify`
-on every pull request and on `master`, and uploads `dist/` as an artifact. It
+on every pull request and on `main`, and uploads `dist/` as an artifact. It
 checks out with `fetch-depth: 0` because the sitemap reads each page's
 `lastmod` from git history; a shallow clone would date every page the same.
 
