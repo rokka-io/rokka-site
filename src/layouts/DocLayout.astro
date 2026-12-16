@@ -89,7 +89,9 @@ const movedJson = Object.keys(movedAnchors).length ? JSON.stringify(movedAnchors
     <div class="section__body">
         <div class="grid grid--huge">
             <div class="grid__item md-w-1/4">
-                <ArticleList articles={articles} currentUrl={pageUrl} />
+                <nav class="rokka-doc-sidebar" aria-label="Documentation">
+                    <ArticleList articles={articles} currentUrl={pageUrl} headings={headings} />
+                </nav>
             </div>
             <div class="grid__item md-w-3/4">
                 <div class="rokka-doc-content" data-pagefind-body data-pagefind-meta={`title:${title}`}>
@@ -100,4 +102,44 @@ const movedJson = Object.keys(movedAnchors).length ? JSON.stringify(movedAnchors
         </div>
     </div>
   </section>
+
+  <Fragment slot="scripts">
+    {/*
+      Marks the section being read in the sidebar's "on this page" list: the
+      last h2/h3 that has scrolled up past the navbar. If the sidebar itself
+      scrolls (a long page like operations.html), the marked entry is kept in
+      view by moving the sidebar only, never the page.
+    */}
+    <script is:inline>
+      (function () {
+        var nav = document.querySelector('.rokka-onthispage');
+        if (!nav) return;
+        var sidebar = nav.closest('.rokka-doc-sidebar');
+        var links = {};
+        nav.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+        var heads = Array.prototype.filter.call(
+          document.querySelectorAll('.rokka-doc-content h2[id], .rokka-doc-content h3[id]'),
+          function (h) { return links[h.id]; }
+        );
+        var current, queued;
+        function update() {
+          queued = false;
+          var active;
+          for (var i = 0; i < heads.length && heads[i].getBoundingClientRect().top < 140; i++) active = heads[i];
+          var link = active && links[active.id];
+          if (link === current) return;
+          if (current) current.removeAttribute('aria-current');
+          current = link;
+          if (!link) return;
+          link.setAttribute('aria-current', 'location');
+          var s = sidebar.getBoundingClientRect(), r = link.getBoundingClientRect();
+          if (r.top < s.top || r.bottom > s.bottom) sidebar.scrollTop += r.top - s.top - s.height / 3;
+        }
+        addEventListener('scroll', function () {
+          if (!queued) { queued = true; requestAnimationFrame(update); }
+        }, { passive: true });
+        update();
+      })();
+    </script>
+  </Fragment>
 </Base>

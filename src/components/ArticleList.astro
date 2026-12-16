@@ -1,14 +1,44 @@
 ---
-/** Port of source/_partials/article_list.html -- the docs sidebar nav. */
+/**
+ * Port of source/_partials/article_list.html -- the docs sidebar nav.
+ *
+ * Given `headings`, the entry for the current page also lists that page's
+ * h2/h3 sections ("on this page", the same tree as Toc.astro). DocLayout makes
+ * the sidebar sticky from the md breakpoint up, so on a long page the reader
+ * can always jump to another section. Below md the grid stacks, this list is
+ * hidden by CSS, and the in-content ToC does the job instead. The docs index
+ * passes no headings and renders the plain list, as before.
+ */
+import { tocTree, type Heading } from '../data/toc';
+
 interface Props {
   articles: { url: string; title: string }[];
   currentUrl: string;
+  headings?: Heading[];
 }
-const { articles, currentUrl } = Astro.props;
+const { articles, currentUrl, headings = [] } = Astro.props;
+const tree = tocTree(headings);
 ---
 
 <ul class="list-stacked list-stacked--divided">
     {articles.map((article) => (
-    <li class={`list-group-item${currentUrl === article.url ? ' text-bold' : ''}`}><a href={article.url}>{article.title}</a></li>
+    <li class={`list-group-item${currentUrl === article.url ? ' text-bold' : ''}`}><a href={article.url} aria-current={currentUrl === article.url ? 'page' : undefined}>{article.title}</a>
+      {currentUrl === article.url && tree.length > 0 && (
+        <ul class="rokka-onthispage" aria-label="On this page">
+          {tree.map((node) => (
+            <li>
+              <a href={`#${node.heading.slug}`}>{node.heading.text}</a>
+              {node.children.length > 0 && (
+                <ul>
+                  {node.children.map((child) => (
+                    <li><a href={`#${child.slug}`}>{child.text}</a></li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
     ))}
 </ul>

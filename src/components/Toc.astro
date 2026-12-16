@@ -20,34 +20,25 @@
  * <p>, leaving two stray empty paragraphs' worth of margin on every doc page.
  * This emits properly nested lists instead, so those two gaps disappear -- the
  * only intentional visual difference in the documentation.
+ *
+ * From the md breakpoint up, the sidebar shows the same tree as a sticky "on
+ * this page" list (ArticleList.astro), so this copy is hidden there via the
+ * `rokka-toc` class. It stays in the DOM, and stays the content's first child.
  */
-interface Heading {
-  depth: number;
-  slug: string;
-  text: string;
-}
+import { tocTree, type Heading } from '../data/toc';
+
 interface Props {
   headings: Heading[];
 }
 
 const { headings } = Astro.props;
-const entries = headings.filter((h) => h.depth === 2 || h.depth === 3);
-
-/** Group each h3 run under the h2 that precedes it. */
-const tree: { heading: Heading; children: Heading[] }[] = [];
-for (const heading of entries) {
-  if (heading.depth === 2 || tree.length === 0) {
-    tree.push({ heading, children: [] });
-  } else {
-    tree[tree.length - 1].children.push(heading);
-  }
-}
+const tree = tocTree(headings);
 ---
 
-{entries.length > 0 && (
+{tree.length > 0 && (
   <Fragment>
-    <h2 data-pagefind-ignore> Table of Contents</h2>
-    <ul data-pagefind-ignore>
+    <h2 class="rokka-toc" data-pagefind-ignore> Table of Contents</h2>
+    <ul class="rokka-toc" data-pagefind-ignore>
       {tree.map((node) => (
         <li>
           <a href={`#${node.heading.slug}`}>{node.heading.text}</a>
