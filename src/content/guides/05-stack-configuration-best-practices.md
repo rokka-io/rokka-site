@@ -58,7 +58,7 @@ The first thing you should do is setting the stack option `autoformat` to true.
 With this option, rokka will choose the best possible format of an image based on different parameters,  instead of the
 one you provided in the render URL. The most apparent benefit is to deliver WebP instead of JPEG or PNG to capable browsers. 
 But there's more (like deliver JPEG instead of PNG, if it's a photo or vice versa for charts and such). 
-Read more about it in the [autoformat chapter](/documentation/references/stacks.html#autoformat).
+Read more about it in the [autoformat chapter](/documentation/references/output-formats-and-optimizations.html#autoformat).
 
 Add this `options` part to your stack configuration to enable it.
 
@@ -79,7 +79,7 @@ the size via the render URL. With the current configuration, you need a way too 
 'https://{organization}.rokka.io/{stack-name}/resize-width-1200-height-900-crop-width-1200-height-900/{hash}.{format}'
 ```
 
-That's where [stack variables and expressions](/documentation/references/stacks.html#expressions) come as very useful.
+That's where [stack variables and expressions](/documentation/references/stack-expressions.html#expressions) come as very useful.
 To make this as flexible as possible for us, we define some variables and change some operation options to expressions with the following config:
 
 ```json
@@ -222,7 +222,7 @@ What is important for our stack definition is the fact, that images in "retina" 
 settings as "normal" images to still look much better. This makes the retina images less heavy again, even though they're
 twice as large as the "normal" ones.
 
-To enable this, we need [Stack expressions](/documentation/references/stacks.html#stack-expressions-for-stack-options-and-stack-variables) and set the image quality lower via `optim.quality`, whenever the [stack option `dpr`](/documentation/references/stacks.html#device-pixel-ratio-dpr) is 2 or greater. You can of course also set `jpg.quality` or similar directly, but
+To enable this, we need [Stack expressions](/documentation/references/stack-expressions.html#stack-expressions-for-stack-options-and-stack-variables) and set the image quality lower via `optim.quality`, whenever the [stack option `dpr`](/documentation/references/output-formats-and-optimizations.html#device-pixel-ratio-dpr) is 2 or greater. You can of course also set `jpg.quality` or similar directly, but
 we recommend using `optim.quality`, since that's more flexible and a little bit more intelligent. 
 Default of `optim.quality` is by the way 5. You may experiment with that settings, if you're not happy with the quality.
 And of course you could also set `jpeg.quality`/`webp.quality` instead, but then the stack won't take advantage of
@@ -299,7 +299,7 @@ or with "w" and DPR definition in the URL
 
 ### The Save-Data HTTP header
 
-rokka [supports the Save-Data HTTP header](/documentation/references/stacks.html#expression-for-detecting-the-save-data-http-header)
+rokka [supports the Save-Data HTTP header](/documentation/references/stack-expressions.html#expression-for-detecting-the-save-data-http-header)
 which expresses that a client wants to save data, eg. get smaller images but with maybe less quality.
 
 We recommend to support that with two expressions. The first sets `optim.quality` to 2 whenever that header is set.
@@ -378,7 +378,7 @@ two blog posts about this topic by us ([part one](https://www.liip.ch/en/blog/ho
 [part two](https://www.liip.ch/en/blog/compressing-transparent-png-like-jpeg-rokka-got-even-easier)).
 
 All you have to do to enable this is to set the 
-[stack option `jpg.transparency.autoformat`](/documentation/references/stacks.html#delivering-a-transparency-capable-format-instead-of-jpeg-jpg.transparency.autoformat) 
+[stack option `jpg.transparency.autoformat`](/documentation/references/output-formats-and-optimizations.html#delivering-a-transparency-capable-format-instead-of-jpeg-jpg.transparency.autoformat) 
 to true. And then whenever you ask for a JPEG render and the source image is not opaque, it will deliver it with this SVG
 trickery. If the source image is opaque, it will deliver it as JPEG as normal.
 

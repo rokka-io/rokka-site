@@ -17,7 +17,7 @@ cover the requested action.
 
 ## Using rokka with an API Key
 
-This is the easiest way to access the rokka API. Use the API key we provided you or [generate a new key](../references/users-and-memberships.html#rotate-your-api-key) or a [new user](../references/users-and-memberships.html#create-a-new-user-object-and-automatically-assign-it-to-an-organisation).
+This is the easiest way to access the rokka API. Use the API key we provided you or [generate a new key](../references/api-keys.html#rotate-your-api-key) or a [new user](../references/users-and-memberships.html#create-a-new-user-object-and-automatically-assign-it-to-an-organisation).
 
 The disadvantage of this approach is, that you need to know the API key and it's valid forever and from everywhere
 (until you revoke it manually via the API). If you only store the API key somewhere on your backend and it's hidden
@@ -208,7 +208,7 @@ PS. We're not sure if this is a good idea to enable that IP protection by defaul
 
 > The token `ips`/`exp` options above live on the individual token. On top of them, the **Api Key itself**
 > can carry an `allowed_ips` whitelist and an `expires` date (see
-> [Restricting an Api Key](../references/users-and-memberships.html#restricting-an-api-key-ip-whitelist-expiry)).
+> [Restricting an Api Key](../references/api-keys.html#restricting-an-api-key-ip-whitelist-%2F-expiry)).
 > Those key-level restrictions are re-checked on every request made with a token minted from that key, so a
 > token can never reach an IP the key forbids nor outlive the key's expiry — even if the token's own `ips`/`exp`
 > would allow it.
@@ -276,7 +276,7 @@ const isExpired = rka.user.getTokenIsValidFor() < 0
 
 ### Revoking a JWT Token
 
-You can't revoke a JWT token by itself, but you can [delete/rotate the API key](../references/users-and-memberships.html#rotate-your-api-key) used for generating the token, then the token will also be invalid. But beware that this makes all tokens invalid which are based on this
+You can't revoke a JWT token by itself, but you can [delete/rotate the API key](../references/api-keys.html#rotate-your-api-key) used for generating the token, then the token will also be invalid. But beware that this makes all tokens invalid which are based on this
 API key.
 
 ### HTTP Status Codes
@@ -346,7 +346,7 @@ they lack the MFA confirmation.
 
 A user with a read-only role (`read`, `upload` or `sourceimages:read`) can't set any of this up: the `/user/mfa/*`
 and `/user/apikeys` endpoints answer `403` for it. The exception is a key flagged as
-[trusted](../references/users-and-memberships.html#trusted-api-keys) — a key you declare never to hand to end
+[trusted](../references/api-keys.html#trusted-api-keys) — a key you declare never to hand to end
 users. With such a key, a read-only user can manage its MFA setup and its keys as usual.
 
 ### Using an MFA protected key

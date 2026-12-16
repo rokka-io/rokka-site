@@ -23,6 +23,14 @@ const docSchema = z.object({
   head: z.enum(['templates', 'watermark', 'signurl', 'iiif', 'autodescriptions']).optional(),
   /** Raw attribute string spliced onto <body>, e.g. `onload="updateImage()"`. */
   body_attributes: z.string().optional(),
+  /**
+   * Slugs (same collection) that sections of this page were moved to. Every
+   * heading id of those pages that this page no longer has gets a client-side
+   * redirect here, so `old.html#id` lands on `new.html#id`. Move headings with
+   * their text unchanged, so the id stays the same. See movedAnchors() in
+   * src/data/docs.ts; scripts/verify-build.mjs checks the result.
+   */
+  moved_to: z.array(z.string()).optional(),
 });
 
 const collection = (dir: string) =>

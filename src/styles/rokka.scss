@@ -44,6 +44,12 @@ $breakpoint-header-narrow: 600px;
 body {
     background: white;
     overflow-x: hidden;
+    // `clip` cuts off the same overflow without making <body> a scroll
+    // container. With `hidden` the body is one (that never scrolls), so every
+    // `position: sticky` inside it sticks to the body and never moves -- the
+    // documentation sidebar would scroll away. Browsers without `clip` keep
+    // `hidden` from the line above and just get a non-sticky sidebar.
+    overflow-x: clip;
 }
 
 html {
@@ -1437,6 +1443,77 @@ html {
 .rokka-doc-content {
     h2:first-child {
         margin-top: 0;
+    }
+}
+
+/*
+    Documentation sidebar (DocLayout + ArticleList): from md up it is sticky
+    and lists the current page's sections under its entry, so the in-content
+    "Table of Contents" (Toc.astro) is hidden there. Below md the grid stacks,
+    the sidebar sits above the article, and it is the other way round.
+
+    `top` clears the navbar in its scrolled state (.navbar--overlay, 61px).
+    At the very top of a page the navbar is 160px, but the sidebar is further
+    down than that, and the navbar has shrunk long before the sidebar sticks.
+ */
+$rokka-doc-sidebar-top: 61px + 24px;
+
+.rokka-onthispage {
+    display: none;
+}
+
+@include media('md') {
+    .rokka-doc-sidebar {
+        position: sticky;
+        top: $rokka-doc-sidebar-top;
+        max-height: calc(100vh - #{$rokka-doc-sidebar-top} - 24px);
+        // No `overscroll-behavior: contain`: once the sidebar has scrolled to
+        // its end, the wheel has to carry on scrolling the page.
+        overflow-y: auto;
+    }
+
+    .rokka-onthispage {
+        display: block;
+        margin: 0.5em 0 0.25em;
+        padding: 0 0 0 0.75em;
+        border-left: 2px solid $warm-grey-100;
+        list-style: none;
+        font-size: 0.82em;
+        font-weight: normal;
+        line-height: 1.35;
+
+        ul {
+            margin: 0.2em 0 0.4em;
+            padding: 0 0 0 0.9em;
+            list-style: none;
+        }
+
+        li {
+            margin: 0.3em 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &:hover,
+            &[aria-current] {
+                color: $color-green;
+            }
+        }
+    }
+
+    .rokka-doc-content {
+        > .rokka-toc {
+            display: none;
+        }
+
+        // The hidden ToC heading is still the first child, so the
+        // `h2:first-child` rule above now hits nothing; give the first
+        // visible heading the same treatment.
+        > .rokka-toc + .rokka-toc + h2 {
+            margin-top: 0;
+        }
     }
 }
 

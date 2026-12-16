@@ -207,7 +207,7 @@ You can do this by appending an `@` and the timestamp to an URL and then use eit
 curl -X POST -F url[0]='https://liip.rokka.io/dynamic/c97fc8.mp4@00:00:22' 'https://api.rokka.io/sourceimages/mycompany'
 ```
 
-or use the "[rendering a remote image](stacks.html#rendering-a-remote-image)" method to directly use a remote video in a rendering call, eg.
+or use the "[rendering a remote image](remote-images.html#rendering-a-remote-image)" method to directly use a remote video in a rendering call, eg.
 
 ```
 https://mycompany.rokka.io/somestack/-https://liip.rokka.io/dynamic/c97fc8.mp4@00:00:22-/some-seo-string.jpg
@@ -227,7 +227,7 @@ There's also a [Quality Selector library](https://github.com/chrisboustead/video
 
 To display a video uploaded to rokka and using video.js, just include the following code in your site and adjust the rokka URLs with your organisation and hashes.
 
-Don't forget to upload and [link together](#linking-videos) videos with the same content but different quality settings/screen resolutions as mentioned above. 
+Don't forget to upload and [link together](#manually-linking-videos) videos with the same content but different quality settings/screen resolutions as mentioned above. 
 Also don't forget to use the new hash, after you linked different videos together to get adaptive streaming.
 
 ```html

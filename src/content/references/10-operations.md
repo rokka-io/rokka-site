@@ -30,9 +30,36 @@ var_dump($operations);
 ## Properties for all operations
 
 All operations support the `enabled` property. It is set to `true` by default. If set to false, the particular operation
-will be ignored for the rendering. This can be useful together with [stack variables and expressions](/documentation/references/stacks.html#expressions).
+will be ignored for the rendering. This can be useful together with [stack variables and expressions](/documentation/references/stack-expressions.html#expressions).
 
 ## Individual operations documentation
+
+Every operation in one line. The sections below describe each one with all its properties.
+
+| Operation | What it does |
+| --------- | ------------ |
+| [`alpha`](#alpha) | Works with the alpha (transparency) channel of an image. |
+| [`addframes`](#addframes) | Adds frames to an image to build an animation (experimental). |
+| [`autorotate`](#autorotate) | Rotates the image upright, according to its EXIF orientation. |
+| [`blur`](#blur) | Blurs the entire image. |
+| [`circlemask`](#circlemask) | Keeps the largest possible circle and makes everything outside it transparent. |
+| [`composition`](#composition) | Merges a second image, or a box of a set size and color, into the image. |
+| [`crop`](#crop) | Crops an image to a set size. |
+| [`dropshadow`](#dropshadow) | Adds a drop shadow. |
+| [`face`](#face) | Places a secondary image, like sunglasses or a hat, onto detected faces. |
+| [`grayscale`](#grayscale) | Converts an image to grayscale. |
+| [`glitch`](#glitch) | Applies a "glitch" / databending effect. |
+| [`modulate`](#modulate) | Changes brightness, saturation and hue. |
+| [`multiply`](#multiply) | Multiplies an image with a factor, e.g. to darken it. |
+| [`primitive`](#primitive) | Recreates an image from simple geometric shapes. Slow. |
+| [`resize`](#resize) | Resizes an image. |
+| [`rotate`](#rotate) | Rotates an image clockwise. |
+| [`sepia`](#sepia) | Applies sepia toning. |
+| [`sharpen`](#sharpen) | Sharpens an image, e.g. after downsizing it. |
+| [`svg2bitmap`](#svg2bitmap) | Converts an SVG to a bitmap image with a real browser engine. |
+| [`svgdynamic`](#svgdynamic) | Adds or replaces attributes in an SVG source image. |
+| [`trim`](#trim) | Trims edges that have the background color. |
+| [`text`](#text) | Writes text on an image. |
 
 ### Alpha
 
@@ -598,7 +625,7 @@ If you want to be flexible about the text written on the image, you can this lik
 https://$YOUR_ORG.rokka.io/text-stack/text-text-anothertext/dba893/a-picture-with-text.jpg
 ```
 
-But we recommend using [stack variables](./stacks.html#stack-variables) and the `v` query parameter, since you
+But we recommend using [stack variables](./stack-expressions.html#stack-variables) and the `v` query parameter, since you
 can't use any string in the middle of an URL. Stack variables also make it much more flexible, if you have
 different texts on different parts of an image. The above example, you'd write the as the following:
 

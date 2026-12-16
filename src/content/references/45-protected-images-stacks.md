@@ -85,7 +85,7 @@ const response = rokka.sourceimages.create(
 ### (Un)protecting an existing image
 
 You can also change the protected status of an existing image. As mentioned above (and as 
-with [dynamic metadata](./dynamicmetadata.html)) the hash of the image changes, but rokka keeps the unprotected
+with [dynamic metadata](./dynamic-metadata.html)) the hash of the image changes, but rokka keeps the unprotected
 version of it. If you want to directly delete the "old" image, you can set the `deletePrevious` option to `true`
 and it will be gone (if the protected status actually changes, if it's the same, it will be kept, of course)
 
@@ -197,7 +197,7 @@ Even if you protect all your stacks with the `protected` option, visitors can st
 with the virtual "dynamic" stack. Except if you protect the images itself.
 
 To also protect the "dynamic" stack, you can set the organization option `protect_dynamic_stack` to true and from then
-on all render requests to the "dynamic" stack need to be signed. This also applies to [IIIF](../guides/iiif-image-server.html)
+on all render requests to the "dynamic" stack need to be signed. This also applies to [IIIF](../guides/rokka-as-iiif-image-server.html)
 render requests (`/render/_iiif/...`), which then need to be signed as well. But also be aware that if a request is somewhere
 still cached, it may still go through with an unsigned URL (talk to us, if that's a problem, we can clear the relevant
 caches manually).
