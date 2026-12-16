@@ -157,7 +157,7 @@ The following fields are available for each image for filtering:
  - `name` (string): the name of the image;
  - `name_text` (string): the name of the image tokenized and decompounded for better searching within the name;
  - `user:xxx:xxx`: user metadata fields, see below;
- - `static:xxx:xxx` / `dynamic:xxx:xxx`: static and dynamic metadata fields, addressed the same way as user metadata (eg. `dynamic:str:version:text`, see [dynamic metadata](dynamic-metadata.html));
+ - `static:xxx:xxx` / `dynamic:xxx:xxx`: static and dynamic metadata fields, addressed the same way as user metadata (eg. `dynamic:str:version:text`, see [dynamic metadata](dynamic-metadata.html)). The fields read from EXIF and IPTC data are listed in [EXIF and location metadata](source-images.html#exif-and-location-metadata);
 
 You can filter by fields defined in the [User Metadata](/documentation/references/user-metadata.html),
 those fields are accessible by using the `user:` and the correct [field type](user-metadata.html) prefixes.
@@ -221,11 +221,11 @@ The following will return the items sorted by the image size, ascending:
 curl -H 'Content-Type: application/json' -X GET 'https://api.rokka.io/sourceimages/myorganization?sort=size'
 ```
 
-Default sort order is descending; if you want to change it, add `desc` or `asc` to
+Without a direction a field is sorted ascending; if you want to change it, add `desc` or `asc` to
 your sort field, eg. the biggest images first:
 
 ```bash
-curl -H 'Content-Type: application/json' -X GET 'https://api.rokka.io/sourceimages/myorganization?sort=size desc'
+curl -H 'Content-Type: application/json' -X GET 'https://api.rokka.io/sourceimages/myorganization?sort=size%20desc'
 ```
 
 in PHP:
@@ -239,7 +239,7 @@ Sorting by multiple fields is possible, just add multiple sorting criteria separ
 The following example will sort images first by `create` descending and later by `size` ascending: 
 
 ```bash
-curl -H 'Content-Type: application/json' -X GET 'https://api.rokka.io/sourceimages/myorganization?sort=created desc,size asc'
+curl -H 'Content-Type: application/json' -X GET 'https://api.rokka.io/sourceimages/myorganization?sort=created%20desc,size%20asc'
 ```
 
 User-Metadata fields can be used for sorting by using the prefix naming convention as for the
@@ -248,7 +248,20 @@ filtering: both the `user:` and the field type prefix must be specified.
 The following will sort by the user defined field `my_integer_field` in a descending order: 
 
 ```bash
-curl -H 'Content-Type: application/json' -X GET 'https://api.rokka.io/sourceimages/myorganization?sort=user:int:my_integer_field desc'
+curl -H 'Content-Type: application/json' -X GET 'https://api.rokka.io/sourceimages/myorganization?sort=user:int:my_integer_field%20desc'
+```
+
+### Sorting by the date a picture was taken
+
+[Static metadata](source-images.html#exif-and-location-metadata) fields can be used for sorting as well.
+`static:date:exif:taken` sorts by the date in the EXIF data of a picture. Images without that date
+come last, in both directions.
+
+`taken_or_created` sorts by the same date, but uses the `created` date for images which don't have one.
+This gives a useful order for a mix of photos and other images, eg. the latest first:
+
+```bash
+curl -G 'https://api.rokka.io/sourceimages/myorganization' --data-urlencode 'sort=taken_or_created desc'
 ```
 
 ## Facets

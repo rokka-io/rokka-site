@@ -72,6 +72,7 @@ dynamically-render-an-image
 examples
 examples-and-demos
 exclude-some-autoformat-conversions
+exif-and-location-metadata
 expires
 expression-for-detecting-the-save-data-http-header
 expressions
@@ -144,6 +145,7 @@ multi-areas
 multi-factor-authentication-mfa-for-api-keys
 multiply
 note-about-cms-clients
+one-image
 optimizing-source-images-before-saving
 optional-features-that-use-other-services
 or-%2F-not-filtering
@@ -200,16 +202,19 @@ rotate-your-api-key
 rotating-the-api-key-of-a-read-only-user
 same-image-protected-has-a-different-hash-than-unprotected
 search-for-deleted-images
+searching-and-sorting-by-exif-data
 searching-for-ai-generated-images
 seo
 sepia
 setting-up-totp
+several-images
 sharpen
 sign-a-rokka-url-demo
 signed-urls-for-limited-access
 signing-an-actual-url
 signing-an-url
 some-other-helper-methods
+sorting-by-the-date-a-picture-was-taken
 specify-the-date-range
 stack-expressions-for-stack-options-and-stack-variables
 stack-variables
