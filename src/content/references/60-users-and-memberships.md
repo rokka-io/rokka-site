@@ -37,7 +37,7 @@ to do something are two different things (see the [authentication guide](../guid
 To see all the organizations your user belongs to, use [List your own memberships](#list-your-own-memberships).
 
 You can have up to 5 different API keys per user. Useful if you want to change a key via key rotation, or you just want
-to use different ones in different places. See below for details.
+to use different ones in different places. See [API Keys](api-keys.html) for details.
 
 Each user object also has a unique id. An admin can use it to add the user to another organization below the same
 master organization with the membership calls explained below. Users from anywhere else join with an

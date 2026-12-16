@@ -48,12 +48,18 @@ if (!existsSync(DIST)) {
 // ------------------------------------------------------------- page/id index
 // Ids are compared decoded: some are percent-encoded (`rokka%27s`), and a
 // browser or a hand-written link may spell the same fragment either way.
+//
+// Code samples hold markup like `<img src="<?= $rokka->… ?>">` as text, and
+// the quotes are not escaped there. `markup()` drops the *contents* of
+// pre/code/script but keeps the tags, so neither an id nor a link inside a
+// code sample counts, while a <script src> or <script id> still does.
+const markup = (html) => html.replace(/(<(pre|code|script)\b[^>]*>)[\s\S]*?(<\/\2>)/g, '$1$3');
 const ALL_HTML = htmlFiles(DIST);
 const idsOf = new Map();   // dist file -> Set of decoded ids
 const movedOf = new Map(); // dist file -> { id: '/documentation/…html#id' }
 for (const file of ALL_HTML) {
   const html = readFileSync(file, 'utf8');
-  idsOf.set(file, new Set([...html.matchAll(/\sid="([^"]*)"/g)].map((m) => decode(m[1]))));
+  idsOf.set(file, new Set([...markup(html).matchAll(/\sid="([^"]*)"/g)].map((m) => decode(m[1]))));
   const json = html.match(/<script type="application\/json" id="moved-anchors">([^<]*)<\/script>/);
   if (json) movedOf.set(file, JSON.parse(json[1]));
 }
@@ -144,10 +150,7 @@ const viaRedirect = new Map();
 const note = (map, key, from) => { if (!map.has(key)) map.set(key, new Set()); map.get(key).add(from); };
 
 for (const file of ALL_HTML) {
-  // Code samples hold markup like `<img src="<?= $rokka->… ?>">` as text, and
-  // the quotes are not escaped there. Drop the *contents* of pre/code/script so
-  // that is not read as a link, but keep the tags (a <script src> still counts).
-  const html = readFileSync(file, 'utf8').replace(/(<(pre|code|script)\b[^>]*>)[\s\S]*?(<\/\2>)/g, '$1$3');
+  const html = markup(readFileSync(file, 'utf8'));
   const from = file.slice(DIST.length + 1);
   const base = new URL(file.slice(DIST.length), 'https://rokka.io');
   for (const [, attr, raw] of html.matchAll(/\s(href|src)="([^"]*)"/g)) {

@@ -1467,8 +1467,9 @@ $rokka-doc-sidebar-top: 61px + 24px;
         position: sticky;
         top: $rokka-doc-sidebar-top;
         max-height: calc(100vh - #{$rokka-doc-sidebar-top} - 24px);
+        // No `overscroll-behavior: contain`: once the sidebar has scrolled to
+        // its end, the wheel has to carry on scrolling the page.
         overflow-y: auto;
-        overscroll-behavior: contain;
     }
 
     .rokka-onthispage {

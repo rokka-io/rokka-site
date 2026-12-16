@@ -122,7 +122,7 @@ crawls the built HTML and writes a static index plus its UI bundle to
   is the only thing Pagefind keys on.
   So the script copies `dist/` to a temp dir, strips `id` from h4–h6 *there*,
   and points Pagefind at the copy with `--output-path dist/pagefind`. `dist/`
-  is never modified — all 44 deep ids still ship — and because Pagefind builds
+  is never modified — all 33 deep ids still ship — and because Pagefind builds
   result URLs from paths relative to its input root, the copy produces identical
   URLs. The h4 text stays searchable (word count is unchanged); only the chunk
   boundary moves up to the h3 above it.
