@@ -162,6 +162,7 @@ The following fields are available for each image for filtering:
 You can filter by fields defined in the [User Metadata](/documentation/references/user-metadata.html),
 those fields are accessible by using the `user:` and the correct [field type](user-metadata.html) prefixes.
 The same works for [static](source-images.html#the-source-image-object) and [dynamic](dynamic-metadata.html) metadata with the `static:` and `dynamic:` prefixes.
+Location fields (`latlon:`, e.g. `static:latlon:location:coordinates`) can't be searched, a filter on one answers `400`.
 
 The following example will return all images where the field `my_integer_field` has a value of `3`:
 
