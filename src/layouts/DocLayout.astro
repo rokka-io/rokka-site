@@ -21,11 +21,15 @@ interface Props {
   bodyAttributes?: string;
   articles: { url: string; title: string }[];
   headings: { depth: number; slug: string; text: string }[];
+  /** `{ id: newUrl#id }` for sections moved to other pages; see movedAnchors(). */
+  movedAnchors?: Record<string, string>;
 }
 
-const { title, description, pageUrl, head, bodyAttributes, articles, headings } = Astro.props;
+const { title, description, pageUrl, head, bodyAttributes, articles, headings, movedAnchors = {} } = Astro.props;
 const site = getSite('en');
 const sharing = description || site.text.lead.text;
+// `<` escaped so an id can never close the script element early.
+const movedJson = Object.keys(movedAnchors).length ? JSON.stringify(movedAnchors).replace(/</g, '\\u003c') : '';
 ---
 
 <Base
@@ -44,6 +48,33 @@ const sharing = description || site.text.lead.text;
     <meta content={sharing} name="twitter:description"/>
     <meta content="summary" name="twitter:card"/>
     <PageHead head={head} />
+    {movedJson && (
+      <Fragment>
+        {/*
+          Old deep links into sections that moved to another page. Fragments
+          never reach the server, so this is the only place to redirect them.
+          In <head>, so it runs before the page renders and scrolls. Ids are
+          compared decoded, as some are percent-encoded (`10%2C000`) and a
+          browser may hand the hash over either way. scripts/verify-build.mjs
+          reads this same element.
+        */}
+        <script type="application/json" id="moved-anchors" is:inline set:html={movedJson} />
+        <script is:inline>
+          (function () {
+            var dec = function (s) { try { return decodeURIComponent(s); } catch (e) { return s; } };
+            var map = JSON.parse(document.getElementById('moved-anchors').textContent);
+            var moved = {};
+            for (var id in map) moved[dec(id)] = map[id];
+            function follow() {
+              var target = moved[dec(location.hash.slice(1))];
+              if (target) location.replace(target);
+            }
+            follow();
+            addEventListener('hashchange', follow);
+          })();
+        </script>
+      </Fragment>
+    )}
   </Fragment>
 
   <section class="section pdgt+ pdgb0" slot="real-breadcrumb">

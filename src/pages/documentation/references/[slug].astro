@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import DocLayout from '../../../layouts/DocLayout.astro';
-import { docEntries, docLinks, docUrl } from '../../../data/docs';
+import { docEntries, docLinks, docUrl, movedAnchors } from '../../../data/docs';
 
 export async function getStaticPaths() {
   const entries = await docEntries('references');
@@ -14,6 +14,7 @@ export async function getStaticPaths() {
 
 const { entry, articles } = Astro.props;
 const { Content, headings } = await render(entry);
+const moved = await movedAnchors('references', entry, headings.map((h) => h.slug));
 ---
 
 <DocLayout
@@ -24,6 +25,7 @@ const { Content, headings } = await render(entry);
   bodyAttributes={entry.data.body_attributes}
   articles={articles}
   headings={headings}
+  movedAnchors={moved}
 >
   <Content />
 </DocLayout>
