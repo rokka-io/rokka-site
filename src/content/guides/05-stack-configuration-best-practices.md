@@ -69,6 +69,31 @@ Add this `options` part to your stack configuration to enable it.
 }
 ```
 
+### A stack for the original size
+
+To deliver an image in the size it was uploaded, create a stack without any operations and with `autoformat` enabled
+as described above:
+
+```json
+{
+  "operations": [],
+  "options": { "autoformat": true }
+}
+```
+
+We like to call this stack `original`. The [dynamic renderer](/documentation/references/render.html#dynamically-render-an-image)
+can produce the same image without a stack, but a named stack is one you control on its own: you can
+[protect](/documentation/references/protected-images-and-stacks.html#protected-stacks) or delete it, and if you
+[protect the dynamic stack](/documentation/references/protected-images-and-stacks.html#protecting-the-dynamic-stack)
+so that nobody can make up their own renderings, `original` keeps working.
+
+This stack does not return the file you uploaded byte for byte. rokka keeps the size of the image, but re-encodes it
+to make it as small as possible, see [stacks with no operations](/documentation/references/stacks.html#configuring-a-stack-with-no-operations).
+If you need the exact file, for example a PDF, an SVG or a PNG you optimized by hand, use a stack with the
+[`source_file` option](/documentation/references/stacks.html#configuring-a-stack-to-just-deliver-the-original-source-file)
+instead, or [download the source image](/documentation/references/source-images.html#downloading-a-source-image)
+through the API.
+
 ### flexible resize & crop with variables
 
 While we recommend doing a stack for each size of rendered images you need, sometimes you want to be able to define

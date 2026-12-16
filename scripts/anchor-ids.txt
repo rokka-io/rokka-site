@@ -26,6 +26,7 @@
 /documentation/guides/authentication.html#using-an-mfa-protected-key
 /documentation/guides/authentication.html#using-rokka-with-a-jwt-token
 /documentation/guides/authentication.html#using-rokka-with-an-api-key
+/documentation/guides/best-practices-for-stack-configurations.html#a-stack-for-the-original-size
 /documentation/guides/best-practices-for-stack-configurations.html#autoformat-for-delivering-the-best-suitable-image-format
 /documentation/guides/best-practices-for-stack-configurations.html#best-practices-for-stack-configurations
 /documentation/guides/best-practices-for-stack-configurations.html#delivering-jpegs-with-transparency
