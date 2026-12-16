@@ -58,7 +58,7 @@ The _options_ parameter is optional. You can use the following options in there.
 | dpi | - | 10 | 5000 | Sets some dpi metadata info to an image, but doesn't resize them. It only works for PNG and TIFF (but not JPEG), currently, and you do have to set `optim.disable_all` to true. DPI doesn't matter in the web context, usually you don't need this.                               |
 | pdf.dpi | 200 | 10 | 1000 | Define the DPI a PDF is converted to a bitmap image. If the result would be smaller than 1000px wide, rokka doubles it automatically. The default value is usually fine. |
 | pdf.page | 1 | 1 | 1000 | Which page of a PDF to render. Defaults to the first page.                                                                                                                                                                                                                       |
-| pdf.pages | - | - | - | Which pages of a PDF to render, as a comma separated list of page numbers and `..` ranges (`1,3,5..7`), or `all`. Only works on the [render without storing](render.html#rendering-pdfs-and-several-pages-at-once) endpoint, where it returns a ZIP with one image per page; at most 50 pages. On a stored PDF use `pdf.page` instead. Note `..` and not `-`, which separates stack options in the URL. |
+| pdf.pages | - | - | - | Which pages of a PDF to render, as a comma separated list of page numbers and `..` ranges (`1,3,5..7`), or `all`. Only works on the [render without storing](render.html#rendering-pdfs%2C-and-several-pages-at-once) endpoint, where it returns a ZIP with one image per page; at most 50 pages. On a stored PDF use `pdf.page` instead. Note `..` and not `-`, which separates stack options in the URL. |
 | min_video_width | - | 0 | 6000 | Minimum width a generated video should have. See the [video chapter](videos.html).                                                                                                                                                                                               |
 | min_video_height | - | 0 | 2200 | Minimum height a generated video should have. See the [video chapter](videos.html).                                                                                                                                                                                              |
 | protected | false | - | - | If a stack should be protected and [needing signed urls](./protected-images-and-stacks.html)                                                                                                                                                                                      |
@@ -225,7 +225,7 @@ for more information. If there's a property missing you'd like to have, we can a
 | image.face_detection.* | Returns face detection subject area data for width, height, x and y. `image.detection_face.*` is an alias for the same data. |
 | image.meta_user.* | Returns a [user metadata](user-metadata.html) field, eg. `image.meta_user.foo`. |
 | request.headers.save_data | Returns "on" if the [http header save-data is set](#expression-for-detecting-the-save-data-http-header). |
-| options.* | Returns any stack option, eg `options.dpr` returns the currently set "[Device Pixel Ratio](documentation/references/stacks.html#device-pixel-ratio-dpr)". |
+| options.* | Returns any stack option, eg `options.dpr` returns the currently set "[Device Pixel Ratio](#device-pixel-ratio-dpr)". |
 
  
 ### Stack variables
@@ -250,7 +250,7 @@ https://{organization}.rokka.io/{stack-name}/{hash}.{format}?v={"text":"Some+%26
  
 ```
 
-Stack variables can be used in stack operation options or in stack expressions, but not stack options yet. If there's a need for that, we maybe can implement it, but see the "[Expressions for Stack Options](#expressions-for-stack-options)" below for another way to do that.
+Stack variables can be used in stack operation options or in stack expressions, but not stack options yet. If there's a need for that, we maybe can implement it, but see the "[Expressions for Stack Options](#stack-expressions-for-stack-options-and-stack-variables)" below for another way to do that.
 
 You can also use expressions to define stack variables, but if you use another stack variable, that has to be defined first.
 

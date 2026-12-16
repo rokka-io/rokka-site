@@ -266,7 +266,7 @@ curl -G 'https://api.rokka.io/sourceimages/myorganization' --data-urlencode 'sor
 
 ## Facets
 
-You can also get facets for [user defined metadata](./usermetadata.html) stored as `String` or `Array with String`.
+You can also get facets for [user defined metadata](./user-metadata.html) stored as `String` or `Array with String`.
 This is for example useful, if you label your images and want to get a list of all used labels.
 To get facets for a search query, use the `facets` parameter and a comma separated list of the fields
 you'd like to have facets for. 

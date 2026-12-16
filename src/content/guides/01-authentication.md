@@ -208,7 +208,7 @@ PS. We're not sure if this is a good idea to enable that IP protection by defaul
 
 > The token `ips`/`exp` options above live on the individual token. On top of them, the **Api Key itself**
 > can carry an `allowed_ips` whitelist and an `expires` date (see
-> [Restricting an Api Key](../references/users-and-memberships.html#restricting-an-api-key-ip-whitelist-expiry)).
+> [Restricting an Api Key](../references/users-and-memberships.html#restricting-an-api-key-ip-whitelist-%2F-expiry)).
 > Those key-level restrictions are re-checked on every request made with a token minted from that key, so a
 > token can never reach an IP the key forbids nor outlive the key's expiry — even if the token's own `ips`/`exp`
 > would allow it.

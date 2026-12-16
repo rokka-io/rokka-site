@@ -227,7 +227,7 @@ There's also a [Quality Selector library](https://github.com/chrisboustead/video
 
 To display a video uploaded to rokka and using video.js, just include the following code in your site and adjust the rokka URLs with your organisation and hashes.
 
-Don't forget to upload and [link together](#linking-videos) videos with the same content but different quality settings/screen resolutions as mentioned above. 
+Don't forget to upload and [link together](#manually-linking-videos) videos with the same content but different quality settings/screen resolutions as mentioned above. 
 Also don't forget to use the new hash, after you linked different videos together to get adaptive streaming.
 
 ```html

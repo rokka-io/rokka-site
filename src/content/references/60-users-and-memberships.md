@@ -565,7 +565,7 @@ curl -X GET "https://api.rokka.io/user/apikeys" -H "Content-Type: application/js
 
 Change the comment of an existing Api Key with a PATCH request on `/user/apikeys/$ApiKeyId`. It takes the same
 string of at most 1000 characters as on [adding a key](#adding-an-api-key-to-a-user), `null` removes it. You can
-change it together with the other properties of the key, e.g. its [restrictions](#restricting-an-api-key-ip-whitelist-expiry).
+change it together with the other properties of the key, e.g. its [restrictions](#restricting-an-api-key-ip-whitelist-%2F-expiry).
 [Try it out.](https://api.rokka.io/doc/#/admin/patchUserApiKey)
 
 ```bash
