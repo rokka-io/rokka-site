@@ -157,7 +157,7 @@ The following fields are available for each image for filtering:
  - `name` (string): the name of the image;
  - `name_text` (string): the name of the image tokenized and decompounded for better searching within the name;
  - `user:xxx:xxx`: user metadata fields, see below;
- - `static:xxx:xxx` / `dynamic:xxx:xxx`: static and dynamic metadata fields, addressed the same way as user metadata (eg. `dynamic:str:version:text`, see [dynamic metadata](dynamic-metadata.html)). The fields read from EXIF and IPTC data are listed in [EXIF and location metadata](source-images.html#exif-and-location-metadata);
+ - `static:xxx:xxx` / `dynamic:xxx:xxx`: static and dynamic metadata fields, addressed the same way as user metadata (eg. `dynamic:str:version:text`, see [dynamic metadata](dynamic-metadata.html)). The fields read from EXIF and IPTC data are listed in [EXIF and location metadata](exif-and-content-credentials.html#exif-and-location-metadata);
 
 You can filter by fields defined in the [User Metadata](/documentation/references/user-metadata.html),
 those fields are accessible by using the `user:` and the correct [field type](user-metadata.html) prefixes.
@@ -253,7 +253,7 @@ curl -H 'Content-Type: application/json' -X GET 'https://api.rokka.io/sourceimag
 
 ### Sorting by the date a picture was taken
 
-[Static metadata](source-images.html#exif-and-location-metadata) fields can be used for sorting as well.
+[Static metadata](exif-and-content-credentials.html#exif-and-location-metadata) fields can be used for sorting as well.
 `static:date:exif:taken` sorts by the date in the EXIF data of a picture. Images without that date
 come last, in both directions.
 
