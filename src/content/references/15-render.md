@@ -31,7 +31,7 @@ It's the same format as mentioned below for dynamically rendering an image. You 
 'https://{organization}.rokka.io/{stack-name}/resize-width-200--options-dpr-2-autoformat-true/{hash}.{format}'
 ```
 
-See also the [stack variables chapter](/documentation/references/stacks.html#stack-variables) for another way to overwrite stack operation options.
+See also the [stack variables chapter](/documentation/references/stack-expressions.html#stack-variables) for another way to overwrite stack operation options.
 
 ## Dynamically render an image
 
@@ -66,7 +66,7 @@ See [operations](../references/operations.html) for the definition of URL operat
 rokka can also render and output animated GIFs in different formats, like animated WebP, MP4 and WebM. 
 And can do all the stack operations you can use on a still image. It also automatically delivers in the usually 
 much smaller WebP format instead of GIF, if you set `autoformat` to true on the stack. Additionally it optimizes the original GIF to make
-it as small as possible in the [asynchronous optimization step](./stacks.html#additional-image-optimizations). The `gif.quality` stack
+it as small as possible in the [asynchronous optimization step](./output-formats-and-optimizations.html#additional-image-optimizations). The `gif.quality` stack
 options defines, how much it should be compressed in this phase. Default is 70, 100 means lossless compression, minimum is 1.
 
 Currently, only animated GIFs are supported as source image. Animated WebP or even videos are not, those are only
@@ -161,7 +161,7 @@ The code for this example using [blurhash-img](https://github.com/fpapado/blurha
 
 ## Rendering images from a remote URL
 
-See the [Loading images from a remote URL chapter](./stacks.html#loading-images-from-a-remote-url) for more details about that.
+See the [Loading images from a remote URL chapter](./remote-images.html#loading-images-from-a-remote-url) for more details about that.
 
 
 

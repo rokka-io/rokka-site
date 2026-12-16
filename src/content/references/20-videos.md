@@ -207,7 +207,7 @@ You can do this by appending an `@` and the timestamp to an URL and then use eit
 curl -X POST -F url[0]='https://liip.rokka.io/dynamic/c97fc8.mp4@00:00:22' 'https://api.rokka.io/sourceimages/mycompany'
 ```
 
-or use the "[rendering a remote image](stacks.html#rendering-a-remote-image)" method to directly use a remote video in a rendering call, eg.
+or use the "[rendering a remote image](remote-images.html#rendering-a-remote-image)" method to directly use a remote video in a rendering call, eg.
 
 ```
 https://mycompany.rokka.io/somestack/-https://liip.rokka.io/dynamic/c97fc8.mp4@00:00:22-/some-seo-string.jpg

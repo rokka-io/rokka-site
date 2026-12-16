@@ -186,7 +186,7 @@ curl https://api.rokka.io/sourceimages/testorganization/?dynamic:str:version:tex
 
 You can trigger face detection on an image by setting the `detection_face` dynamic metadata (with an empty body).
 rokka then runs face detection (via AWS Rekognition) and stores the detected face area, which you can use with the
-`face` crop anchor and the `image.face_detection.*` / `image.hasDetectionFace` [expressions](stacks.html#expressions).
+`face` crop anchor and the `image.face_detection.*` / `image.hasDetectionFace` [expressions](stack-expressions.html#expressions).
 A `detection_eyemouth` area is derived automatically as well.
 
 This is a **billable-account-only** feature — calling it on a non-paying organization returns a `403`.

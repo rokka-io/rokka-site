@@ -30,7 +30,7 @@ var_dump($operations);
 ## Properties for all operations
 
 All operations support the `enabled` property. It is set to `true` by default. If set to false, the particular operation
-will be ignored for the rendering. This can be useful together with [stack variables and expressions](/documentation/references/stacks.html#expressions).
+will be ignored for the rendering. This can be useful together with [stack variables and expressions](/documentation/references/stack-expressions.html#expressions).
 
 ## Individual operations documentation
 
@@ -598,7 +598,7 @@ If you want to be flexible about the text written on the image, you can this lik
 https://$YOUR_ORG.rokka.io/text-stack/text-text-anothertext/dba893/a-picture-with-text.jpg
 ```
 
-But we recommend using [stack variables](./stacks.html#stack-variables) and the `v` query parameter, since you
+But we recommend using [stack variables](./stack-expressions.html#stack-variables) and the `v` query parameter, since you
 can't use any string in the middle of an URL. Stack variables also make it much more flexible, if you have
 different texts on different parts of an image. The above example, you'd write the as the following:
 
